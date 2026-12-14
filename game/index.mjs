@@ -12,13 +12,6 @@ function displayName(user) {
   return "pilot-" + user.slice(0, 7);
 }
 
-async function identity(request) {
-  const id = request.headers.get("oai-authenticated-user-id");
-  if (!id) return null;
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(id));
-  return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
-}
-
 function fleet(a){
   const totals=[2,4,6];
   if(!Array.isArray(a)||a.length!==3||!a.every((n,i)=>Number.isInteger(n)&&n>=0&&n<=totals[i])||!a.some(Boolean)||!a.some((n,i)=>n<totals[i]))
@@ -88,7 +81,7 @@ async function matches(db,user,path,method,body){
   return json(summary(game,user));
 }
 
-async function serve(request, env) {
+async function serve(request, db, clientAddress) {
   const url = new URL(request.url);
   const path = url.pathname;
   const method = request.method;
@@ -103,11 +96,10 @@ async function serve(request, env) {
   }
   if (path === "/") return page(PAGES.guest);
   if (path === "/sortie") return Response.redirect(new URL("/", url));
-  const db = env.DB;
   const account = await accountSession(request,db);
-  const user = account?.id || await identity(request);
-  if (path === "/lobby") return page(user ? PAGES.lobby.replace("<!--SESSION_CONTROLS-->", account ? '<button class="text-button" type="button" data-signout>Sign out</button>' : '<a href="/signout-with-chatgpt?return_to=%2F" target="_top">Sign out</a>') : PAGES.signin.replace("RETURN_PATH","%2Flobby"));
-  if(path==='/battle-log')return page(user?PAGES.log.replace('PILOT_KEY',encodeURIComponent(user)):PAGES.signin.replace("RETURN_PATH","%2Fbattle-log"));
+  const user = account?.id;
+  if (path === "/lobby") return page(user ? PAGES.lobby : PAGES.signin);
+  if (path === "/battle-log") return page(user ? PAGES.log.replace("PILOT_KEY", encodeURIComponent(user)) : PAGES.signin);
   const gamePage = path.match(/^\/games\/(\d+)$/);
   if(path==="/games/match")return Response.redirect(new URL("/lobby",url));
   if (gamePage) {
@@ -127,19 +119,19 @@ async function serve(request, env) {
     try { body = JSON.parse(source); } catch { throw new RequestError("Expected JSON."); }
     if (!body || Array.isArray(body) || typeof body !== "object") throw new RequestError("Expected a JSON object.");
   }
-  if (method === "POST" && path === "/api/signup") return authenticate(request,db,body,true);
-  if (method === "POST" && path === "/api/login") return authenticate(request,db,body,false);
+  if (method === "POST" && path === "/api/signup") return authenticate(db,body,true,clientAddress);
+  if (method === "POST" && path === "/api/login") return authenticate(db,body,false,clientAddress);
   if (method === "POST" && path === "/api/logout") return endSession(request,db);
   if (!user) throw new RequestError("Sign in to continue.", 401);
   return matches(db,user,path,method,body);
 }
 
-export default {async fetch(request, env) {
+export async function handleRequest(request, db, clientAddress) {
   try {
-    return await serve(request, env);
+    return await serve(request, db, clientAddress);
   } catch (error) {
     if (error instanceof RequestError) return json({error: error.message}, error.status);
     console.error(error.message);
     return json({error: "Could not complete that request. Try again shortly."}, 500);
   }
-}};
+}

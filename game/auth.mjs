@@ -32,8 +32,7 @@ async function accountSession(request,db) {
   ).bind(await tokenDigest(token),epochSeconds()).first();
 }
 
-async function limitAuthentication(request,db) {
-  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+async function limitAuthentication(db, ip) {
   const key = await tokenDigest("planet-war-auth:" + ip);
   const now = epochSeconds();
   const row = await db.prepare(`INSERT INTO auth_attempts VALUES (?, ?, 1)
@@ -44,13 +43,13 @@ async function limitAuthentication(request,db) {
   if (row.attempts > 18) throw new RequestError("Too many attempts. Try again in five minutes.",429);
 }
 
-async function authenticate(request,db,body,signup) {
+async function authenticate(db,body,signup,clientAddress) {
   const username = typeof body.username === "string" ? body.username.trim() : "";
   const password = body.password;
   if (!/^[A-Za-z0-9_-]{3,22}$/.test(username) || typeof password !== "string" || password.length < 10 || password.length > 128) {
     throw new RequestError("Use a 3–22 character username and a 10–128 character password.");
   }
-  await limitAuthentication(request,db);
+  await limitAuthentication(db,clientAddress);
   let account;
   if (signup) {
     const salt = entropy(16), id = entropy(32);

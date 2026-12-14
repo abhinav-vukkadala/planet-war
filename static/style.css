@@ -746,7 +746,6 @@ body {background:var(--bg);color:var(--text);}
 .account-console form .primary { margin-top:3px; }
 .account-console form .error:empty { display:none; }
 .account-console #account-hint { font-size:.76rem; color:#becde4; }
-.legacy-signin { font-size:.81rem; color:#a9c4d8; border-bottom:1px solid #476174; }
 
 @font-face{font-family:Arcade;src:url(/static/fonts/pixelify-600-700.woff2)}
 .menu-body{--display:Arcade,monospace;--mono:monospace}
