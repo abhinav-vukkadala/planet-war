@@ -1,0 +1,422 @@
+{
+ "ships": {
+  "cell": [
+   32,
+   16
+  ],
+  "note": "Ships face right. The game mirrors them with scale(-1,1) when they fly left. Frame 2 = lights and engine blink (swap every 0.5 s).",
+  "frames": [
+   {
+    "name": "player_cruiser_1",
+    "x": 0,
+    "y": 0,
+    "w": 32,
+    "h": 16
+   },
+   {
+    "name": "player_cruiser_2",
+    "x": 32,
+    "y": 0,
+    "w": 32,
+    "h": 16
+   },
+   {
+    "name": "player_frigate_1",
+    "x": 68,
+    "y": 1,
+    "w": 24,
+    "h": 13
+   },
+   {
+    "name": "player_frigate_2",
+    "x": 100,
+    "y": 1,
+    "w": 24,
+    "h": 13
+   },
+   {
+    "name": "player_fighter_1",
+    "x": 136,
+    "y": 4,
+    "w": 15,
+    "h": 8
+   },
+   {
+    "name": "player_fighter_2",
+    "x": 168,
+    "y": 4,
+    "w": 15,
+    "h": 8
+   },
+   {
+    "name": "enemy_cruiser_1",
+    "x": 0,
+    "y": 16,
+    "w": 32,
+    "h": 16
+   },
+   {
+    "name": "enemy_cruiser_2",
+    "x": 32,
+    "y": 16,
+    "w": 32,
+    "h": 16
+   },
+   {
+    "name": "enemy_frigate_1",
+    "x": 68,
+    "y": 17,
+    "w": 24,
+    "h": 13
+   },
+   {
+    "name": "enemy_frigate_2",
+    "x": 100,
+    "y": 17,
+    "w": 24,
+    "h": 13
+   },
+   {
+    "name": "enemy_fighter_1",
+    "x": 136,
+    "y": 20,
+    "w": 15,
+    "h": 8
+   },
+   {
+    "name": "enemy_fighter_2",
+    "x": 168,
+    "y": 20,
+    "w": 15,
+    "h": 8
+   }
+  ]
+ },
+ "destruction": {
+  "cell": [
+   96,
+   64
+  ],
+  "ticks": [
+   0,
+   2,
+   5,
+   8,
+   12,
+   16,
+   20,
+   26,
+   32,
+   40,
+   50,
+   62,
+   76
+  ],
+  "note": "Ticks are game frames at 60 fps. Tick 0 is the intact ship. Hull splits into 4 pieces that drift and spin; pieces fade to 50% after tick 60.",
+  "rows": [
+   "player_cruiser",
+   "player_frigate",
+   "player_fighter",
+   "enemy_cruiser",
+   "enemy_frigate",
+   "enemy_fighter"
+  ]
+ },
+ "weapons": {
+  "note": "Rows 0-1 player, rows 2-3 enemy. Bolt and missile fly left to right; the game rotates the path, not the sprite. Beam tile repeats along the beam; fade tile is the last 6 frames.",
+  "frames": [
+   {
+    "name": "player_bolt",
+    "x": 0,
+    "y": 1,
+    "w": 11,
+    "h": 1
+   },
+   {
+    "name": "player_missile_with_smoke",
+    "x": 16,
+    "y": 1,
+    "w": 15,
+    "h": 1
+   },
+   {
+    "name": "player_beam_tile",
+    "x": 40,
+    "y": 0,
+    "w": 8,
+    "h": 3
+   },
+   {
+    "name": "player_beam_fade_tile",
+    "x": 56,
+    "y": 1,
+    "w": 8,
+    "h": 1
+   },
+   {
+    "name": "player_beam_charge_1",
+    "x": 3,
+    "y": 11,
+    "w": 11,
+    "h": 11
+   },
+   {
+    "name": "player_beam_charge_2",
+    "x": 19,
+    "y": 11,
+    "w": 11,
+    "h": 11
+   },
+   {
+    "name": "player_beam_charge_3",
+    "x": 35,
+    "y": 11,
+    "w": 11,
+    "h": 11
+   },
+   {
+    "name": "player_beam_charge_4",
+    "x": 51,
+    "y": 11,
+    "w": 11,
+    "h": 11
+   },
+   {
+    "name": "player_beam_charge_5",
+    "x": 67,
+    "y": 11,
+    "w": 11,
+    "h": 11
+   },
+   {
+    "name": "player_beam_charge_6",
+    "x": 83,
+    "y": 11,
+    "w": 11,
+    "h": 11
+   },
+   {
+    "name": "enemy_bolt",
+    "x": 0,
+    "y": 27,
+    "w": 11,
+    "h": 1
+   },
+   {
+    "name": "enemy_missile_with_smoke",
+    "x": 16,
+    "y": 27,
+    "w": 15,
+    "h": 1
+   },
+   {
+    "name": "enemy_beam_tile",
+    "x": 40,
+    "y": 26,
+    "w": 8,
+    "h": 3
+   },
+   {
+    "name": "enemy_beam_fade_tile",
+    "x": 56,
+    "y": 27,
+    "w": 8,
+    "h": 1
+   },
+   {
+    "name": "enemy_beam_charge_1",
+    "x": 3,
+    "y": 37,
+    "w": 11,
+    "h": 11
+   },
+   {
+    "name": "enemy_beam_charge_2",
+    "x": 19,
+    "y": 37,
+    "w": 11,
+    "h": 11
+   },
+   {
+    "name": "enemy_beam_charge_3",
+    "x": 35,
+    "y": 37,
+    "w": 11,
+    "h": 11
+   },
+   {
+    "name": "enemy_beam_charge_4",
+    "x": 51,
+    "y": 37,
+    "w": 11,
+    "h": 11
+   },
+   {
+    "name": "enemy_beam_charge_5",
+    "x": 67,
+    "y": 37,
+    "w": 11,
+    "h": 11
+   },
+   {
+    "name": "enemy_beam_charge_6",
+    "x": 83,
+    "y": 37,
+    "w": 11,
+    "h": 11
+   }
+  ]
+ },
+ "explosions": {
+  "note": "Row 0: hit spark, 9 frames at 1 tick each, 12x12 cells. Row 1: ship explosion, 12 frames sampled every 2 ticks, 36x36 cells.",
+  "frames": [
+   {
+    "name": "hit_1",
+    "x": 0,
+    "y": 0,
+    "w": 12,
+    "h": 12
+   },
+   {
+    "name": "hit_2",
+    "x": 12,
+    "y": 0,
+    "w": 12,
+    "h": 12
+   },
+   {
+    "name": "hit_3",
+    "x": 24,
+    "y": 0,
+    "w": 12,
+    "h": 12
+   },
+   {
+    "name": "hit_4",
+    "x": 36,
+    "y": 0,
+    "w": 12,
+    "h": 12
+   },
+   {
+    "name": "hit_5",
+    "x": 48,
+    "y": 0,
+    "w": 12,
+    "h": 12
+   },
+   {
+    "name": "hit_6",
+    "x": 60,
+    "y": 0,
+    "w": 12,
+    "h": 12
+   },
+   {
+    "name": "hit_7",
+    "x": 72,
+    "y": 0,
+    "w": 12,
+    "h": 12
+   },
+   {
+    "name": "hit_8",
+    "x": 84,
+    "y": 0,
+    "w": 12,
+    "h": 12
+   },
+   {
+    "name": "hit_9",
+    "x": 96,
+    "y": 0,
+    "w": 12,
+    "h": 12
+   },
+   {
+    "name": "explosion_1",
+    "x": 0,
+    "y": 12,
+    "w": 36,
+    "h": 36
+   },
+   {
+    "name": "explosion_2",
+    "x": 36,
+    "y": 12,
+    "w": 36,
+    "h": 36
+   },
+   {
+    "name": "explosion_3",
+    "x": 72,
+    "y": 12,
+    "w": 36,
+    "h": 36
+   },
+   {
+    "name": "explosion_4",
+    "x": 108,
+    "y": 12,
+    "w": 36,
+    "h": 36
+   },
+   {
+    "name": "explosion_5",
+    "x": 144,
+    "y": 12,
+    "w": 36,
+    "h": 36
+   },
+   {
+    "name": "explosion_6",
+    "x": 180,
+    "y": 12,
+    "w": 36,
+    "h": 36
+   },
+   {
+    "name": "explosion_7",
+    "x": 216,
+    "y": 12,
+    "w": 36,
+    "h": 36
+   },
+   {
+    "name": "explosion_8",
+    "x": 252,
+    "y": 12,
+    "w": 36,
+    "h": 36
+   },
+   {
+    "name": "explosion_9",
+    "x": 288,
+    "y": 12,
+    "w": 36,
+    "h": 36
+   },
+   {
+    "name": "explosion_10",
+    "x": 324,
+    "y": 12,
+    "w": 36,
+    "h": 36
+   },
+   {
+    "name": "explosion_11",
+    "x": 360,
+    "y": 12,
+    "w": 36,
+    "h": 36
+   },
+   {
+    "name": "explosion_12",
+    "x": 396,
+    "y": 12,
+    "w": 36,
+    "h": 36
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#060913"><title>Pilot login · Planet War</title>
+<link rel="stylesheet" href="/static/style.css"><script src="/static/api.js" defer></script><script src="/static/account.js" defer></script></head>
+<body class="menu-body"><main class="game-menu game-menu--auth">
+<div class="menu-world" aria-hidden="true"></div>
+<div class="menu-shell"><a class="back menu-back" href="/">Main menu</a><div class="menu-heading"><span class="menu-insignia" aria-hidden="true"></span><h1>Pilot<span>login</span></h1></div>
+<div class="account-console">
+<div class="tabs" aria-label="Account actions"><button class="active" type="button" data-account="login" aria-pressed="true">Sign in</button><button type="button" data-account="signup" aria-pressed="false">Create account</button></div>
+<form id="account-form">
+<label for="account-name">Username</label><input id="account-name" name="username" required minlength="3" maxlength="22" pattern="[A-Za-z0-9_\-]+" autocomplete="username">
+<label for="account-password">Password</label><input id="account-password" name="password" type="password" required minlength="10" maxlength="128" autocomplete="current-password">
+<p id="account-hint" hidden>Use at least 10 characters. Usernames can use letters, numbers, hyphens, and underscores.</p>
+<p class="error" id="account-error" role="alert"></p><button class="primary" type="submit">Sign in</button>
+</form><a class="legacy-signin" href="/signin-with-chatgpt?return_to=RETURN_PATH" target="_top">Continue with ChatGPT</a>
+</div></div></main></body></html>

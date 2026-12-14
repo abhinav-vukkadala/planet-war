@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planet War · Match</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body><header class="site"><button id="back" class="ghost">‹ Main menu</button></header>
+<dialog id="confirm"><h2>Forfeit this match?</h2><p>Going back to the main menu gives your opponent the win.</p><div class="btns"><button id="stay">Keep playing</button><button id="leave" class="ghost">Forfeit</button></div></dialog>
+<div class="matchbar">
+  <h1><span class="p">You</span> vs <span class="e">Opponent</span></h1>
+  <span class="meta">Seed <b id="seed">1</b></span>
+  <span class="pill ready" id="status">Connecting</span>
+</div>
+
+<main class="arena">
+  <aside class="plan p" aria-label="Your warplan">
+    <h2>Your warplan</h2><p class="sub">Starting fleet</p>
+    <h3>Deployment</h3>
+    <div class="dep" id="depP"></div>
+
+  </aside>
+
+
+  <section class="center" aria-label="Battle">
+    <div class="screen">
+      <canvas id="game" width="480" height="270" aria-label="Fleets orbiting two battlefield planets between the two home worlds"></canvas>
+      <div class="badge p" id="b0p" style="left:26%;top:27.4%"></div>
+      <div class="badge e" id="b0e" style="left:74%;top:27.4%"></div>
+      <div class="badge p" id="b1p" style="left:26%;top:72.6%"></div>
+      <div class="badge e" id="b1e" style="left:74%;top:72.6%"></div>
+      <div class="over" id="over"><div><b id="overT">Victory</b><p id="overS"></p></div></div>
+    </div>
+    <div class="under">
+      <span class="log" id="log" aria-live="polite">Connecting…</span>
+    </div>
+    <div class="front"><div class="fcard" id="f0"></div><div class="fcard" id="f1"></div></div>
+    <div class="atk"><span><i class="c0"></i>Cruiser: charged heavy beam, 2 dmg</span><span><i class="c1"></i>Frigate: 2 homing missiles, 1 dmg</span><span><i class="c2"></i>Fighter: 3-bolt burst, 1 dmg</span></div>
+  </section>
+
+  <aside class="plan e" aria-label="Opponent warplan">
+    <h2>Opponent warplan</h2><p class="sub">Starting fleet</p>
+    <h3>Deployment</h3>
+    <div class="dep" id="depE"></div>
+
+  </aside>
+</main>
+
+<!-- Scripts share one global scope and must load in this order. -->
+<script src="js/config.js"></script>
+<script src="js/util.js"></script>
+<script src="js/state.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/background.js"></script>
+<script src="js/ships.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/battle.js"></script>
+<script src="js/hud.js"></script>
+<script src="/static/sound.js"></script><script src="/static/api.js"></script><script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Match setup · Planet War</title>
+<link rel="stylesheet" href="/games/css/style.css">
+<script src="/static/api.js" defer></script><script src="/static/lobby.js" defer></script>
+</head><body data-pilot="PILOT_KEY"><header class="site"><a class="logo" href="/">‹ Main menu</a><!--SESSION_CONTROLS--></header>
+<main class="station"><h1>Match setup</h1><p id="notice" role="status"></p>
+<section id="waiting" hidden class="plan"><h2 id="roomTitle"></h2><p id="code"></p><p>Combat starts when a pilot joins. Unfilled rooms close after 10 minutes.</p><button id="cancel">Cancel room</button></section>
+<div class="setup" id="setup" hidden><section class="plan p"><h2>Deployment</h2>
+<p>Shift ships between fields. Keep at least one on each.</p>
+<div id="split"><div class="distribution"><b>Ship</b><b>Alpha</b><b>Beta</b></div></div>
+<p id="summary" aria-live="polite"></p><button id="defaults" class="ghost">Reset split</button></section>
+<section class="plan e"><h2>Multiplayer</h2>
+<div class="actions"><button data-mode="open">Host public</button><button data-mode="private">Host private</button></div>
+<form id="join"><input aria-label="Private room code" placeholder="Private code" maxlength="8" required pattern="[a-fA-F0-9]{8}"><button>Join</button></form>
+<h3>Public rooms</h3><div id="rooms"></div>
+<hr><button class="ghost" data-mode="solo">Play solo</button></section></div>
+</main></body></html>
