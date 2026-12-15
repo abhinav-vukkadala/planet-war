@@ -1,42 +1,132 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#060913"><title>Planet War</title>
-<link rel="stylesheet" href="/static/style.css"><script src="/static/api.js" defer></script><script src="/static/hangar.js" defer></script><script src="/static/menu.js" defer></script><script src="/static/menu-stars.js" defer></script><script src="/static/menu-planet.js" defer></script><script src="/static/sound.js" defer></script></head><body class="menu-body"><main class="game-menu">
-  <div class="menu-world" aria-hidden="true"><canvas class="menu-starfield"></canvas></div><div class="menu-shell">
-    <div class="menu-heading"><span class="menu-insignia" aria-hidden="true"></span><h1>Planet<span>War</span></h1></div>
-    <nav class="menu-items" aria-label="Main menu">
-      <a class="menu-action" href="/lobby"><strong>Play</strong></a>
-      <a class="menu-action" href="/battle-log"><strong>Battle log</strong></a>
-      <button class="menu-action" type="button" data-manual><strong>How to play</strong></button>
-      <button class="menu-action" type="button" data-open-hangar><strong>Fleet archive</strong></button>
-    </nav>
-    <a class="planet-credit" href="https://deep-fold.itch.io/pixel-planet-generator">Lava World · Deep-Fold</a>
-    <button class="menu-sound" type="button" data-sound aria-pressed="false">Sound off</button>
-  </div>
-</main><dialog id="manual" class="command-dialog">
-<form method="dialog" class="dialog-head"><h2>How to play</h2><button class="plain" aria-label="Close">×</button></form>
-<ol class="manual-list">
-<li>Choose Play and split your fleet between Alpha and Beta. Keep a ship on each field.</li>
-<li>Host or join a public room, share a private code, or play solo. Your deployment locks when you enter a room.</li>
-<li>Combat starts automatically when both pilots join. Ships orbit and fire independently. Hold more fields to win. Surviving ships break ties.</li>
-<li>Returning to the menu during combat forfeits the match. Check Battle log for results.</li>
-</ol>
-</dialog><dialog id="archive" class="command-dialog">
-<form method="dialog" class="dialog-head"><h2>Fleet archive</h2><button class="plain" aria-label="Close">×</button></form><section class="hangar" data-hangar aria-label="Fleet hangar">
-    <div class="hangar-stage">
-      <div class="hangar-header"><strong>Fleet hangar</strong><span class="hangar-hint">Drag to rotate</span></div>
-      <div class="hangar-platform" aria-hidden="true"></div>
-      <img class="hangar-fallback" src="/static/ships/cruiser.webp" alt="">
-      <canvas aria-label="Rotating 3D model of the selected ship" role="img" hidden></canvas>
-      <div class="hangar-controls">
-        <button type="button" data-turn="-1" aria-label="Rotate ship left">‹</button>
-        <button type="button" data-turn="1" aria-label="Rotate ship right">›</button>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#060913" />
+    <title>Planet War</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script src="/games/js/config.js" defer></script>
+    <script src="/games/js/util.js" defer></script>
+    <script src="/games/js/sprites.js" defer></script>
+    <script src="/static/api.js" defer></script>
+    <script src="/static/hangar.js" defer></script>
+    <script src="/static/menu.js" defer></script>
+    <script src="/static/menu-stars.js" defer></script>
+    <script src="/static/menu-planet.js" defer></script>
+    <script src="/static/sound.js" defer></script>
+  </head>
+  <body class="menu-body">
+    <main class="game-menu">
+      <div class="menu-world" aria-hidden="true">
+        <canvas class="menu-starfield"></canvas>
       </div>
-      <div class="hangar-caption" aria-live="polite"><strong class="hangar-name">Original</strong><span class="hangar-stats">Cruiser · 6 HP · Heavy beam</span></div>
-    </div>
-    <div class="hangar-picker" aria-label="Select a ship">
-      <button type="button" data-hull="cruiser" data-stats="Cruiser · 6 HP · Heavy beam" aria-pressed="true"><img src="/static/ships/cruiser.webp" alt=""><strong>Original</strong></button>
-      <button type="button" data-hull="frigate" data-stats="Frigate · 4 HP · Homing missiles" aria-pressed="false"><img src="/static/ships/frigate.webp" alt=""><strong>Delta</strong></button>
-      <button type="button" data-hull="warship" data-stats="Fighter · 2 HP · Bolt burst" aria-pressed="false"><img src="/static/ships/warship.webp" alt=""><strong>Halo</strong></button>
-    </div>
-  </section><p class="fleet-credit">Ship geometry from <a href="https://exoticspices.github.io/shipyard/">Shipyard</a>.</p></dialog></body></html>
+      <div class="menu-shell">
+        <div class="menu-heading">
+          <span class="menu-insignia" aria-hidden="true"></span>
+          <h1>Planet<span>War</span></h1>
+        </div>
+        <nav class="menu-items" aria-label="Main menu">
+          <a class="menu-action" href="/lobby"><strong>Play</strong></a>
+          <a class="menu-action" href="/battle-log"
+            ><strong>Battle log</strong></a
+          >
+          <button class="menu-action" type="button" data-manual>
+            <strong>How to play</strong>
+          </button>
+          <button class="menu-action" type="button" data-open-hangar>
+            <strong>Fleet archive</strong>
+          </button>
+        </nav>
+        <a
+          class="planet-credit"
+          href="https://deep-fold.itch.io/pixel-planet-generator"
+          >Lava World · Deep-Fold</a
+        >
+        <button
+          class="menu-sound"
+          type="button"
+          data-sound
+          aria-pressed="false"
+        >
+          Sound off
+        </button>
+      </div>
+    </main>
+    <dialog id="manual" class="command-dialog">
+      <form method="dialog" class="dialog-head">
+        <h2>How to play</h2>
+        <button class="plain" aria-label="Close">×</button>
+      </form>
+      <ol class="manual-list">
+        <li>
+          Choose Play, select Original, Delta, or Halo, then pick two different
+          traits. Save a preset to reuse your family, traits, and default
+          allocations. Both players start with no ships and 30 homeworld HP.
+        </li>
+        <li>
+          You can adjust your family, traits, and deployment after joining until
+          you confirm round 1. Your family stays fixed afterward.
+        </li>
+        <li>
+          Host or join a public room, share a private code, or play solo. Enemy
+          traits are revealed when the first battle starts.
+        </li>
+        <li>
+          Plan simultaneously for 60 seconds. Spend up to 20 energy across both
+          battlefields, with at most 10 of your ships per battlefield including
+          survivors. Energy resets every round.
+        </li>
+        <li>
+          From a battlefield you exclusively control at the start of the round,
+          you can spend energy sending ships to the enemy homeworld. They deal
+          their normal energy cost as damage and are lost.
+        </li>
+        <li>
+          The server resolves one exchange of fire and sends an animated round
+          log. Surviving ships keep their remaining HP. First Strike applies
+          only when a new fight begins on a battlefield.
+        </li>
+        <li>
+          After attacking, each battlefield with your surviving ships and no
+          enemy ships lets you switch one trait: zero, one, or two switches.
+          Empty or contested battlefields grant none. Always keep two different
+          traits. Swaps stay hidden until the next battle.
+        </li>
+        <li>
+          Confirm your plan early or let the timer lock your latest saved valid
+          plan. Trait selection times out by keeping your current traits.
+        </li>
+        <li>
+          Returning to the menu during combat forfeits the match. Check Battle
+          log for results.
+        </li>
+      </ol>
+    </dialog>
+    <dialog id="archive" class="command-dialog">
+      <form method="dialog" class="dialog-head">
+        <h2>Fleet archive</h2>
+        <button class="plain" aria-label="Close">×</button>
+      </form>
+      <div class="fleet-demo-toolbar">
+        <p>
+          Watch each ship attack practice targets. Stats show base values before
+          traits.
+        </p>
+        <div class="fleet-demo-controls">
+          <button id="pauseFleet" type="button" aria-pressed="false">
+            Pause</button
+          ><button id="slowFleet" type="button" aria-pressed="false">
+            Slow motion
+          </button>
+        </div>
+      </div>
+      <div id="fleetCards"></div>
+      <noscript
+        ><p>
+          Enable JavaScript to view the ship descriptions and animations.
+        </p></noscript
+      >
+    </dialog>
+  </body>
+</html>

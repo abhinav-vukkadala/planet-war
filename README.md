@@ -1,6 +1,16 @@
 # Planet War
 
-Planet War is a browser strategy game. Split your fleet between two battlefields, then join a public room, invite a friend with a private code, or play solo. The server resolves the battle and records the result.
+Planet War is a browser strategy game. Choose Original, Delta, or Halo, select two different traits, then join a public room, invite a friend with a private code, or play solo. Save named presets containing your family, traits, and default Alpha/Beta allocations. Both players start with no ships. The server resolves each round and sends the battle log for animation.
+
+Before confirming round 1, you can adjust your family, traits, and deployment. The family stays fixed afterward; later trait changes follow battlefield control limits. Presets are saved to your account.
+
+The five traits are Reinforced Hulls, Evasive Pilots, Targeting Computers, First Strike, and Lean Frames. Players always equip two different traits. Opponent traits reveal when combat starts. After each attack turn, a battlefield counts as controlled only if it has at least one surviving friendly ship and no enemy ships. Exclusively holding zero, one, or both battlefields allows zero, one, or two optional trait switches. Changes stay hidden until the next battle.
+
+Each round gives each player 20 energy shared across Alpha and Beta. Unused energy expires. Each battlefield holds up to 10 friendly ships, including survivors. Both players plan simultaneously for 60 seconds and can confirm early; timeout locks the latest valid saved plan.
+
+Kamikaze attacks share that planning window and energy budget. Only ships on a battlefield exclusively controlled at the start of the round can attack the enemy homeworld. They deal their normal energy cost as damage and are lost. Lean Frames reduces an Original Cruiser's deployment cost to 4, but its kamikaze cost and damage stay at 5. Homeworlds start at 30 HP; simultaneous destruction is a draw.
+
+Every surviving combat ship attacks once per round. Survivors keep their remaining HP and their battlefield. First Strike applies only when a new fight starts, and cancels if both sides have it. Trait changes preserve a surviving ship's health percentage when Reinforced Hulls is equipped or removed.
 
 ## Run locally
 
@@ -34,4 +44,4 @@ Run `npm start` from the repository root. Use one running app instance backed by
 - `server.mjs` starts the web server and connects it to SQLite.
 - `build.mjs` bundles the frontend and shared combat rules.
 
-The homepage planet is adapted from [Deep-Fold's Pixel Planet Generator](https://deep-fold.itch.io/pixel-planet-generator) under the [retained MIT license](static/art/deep-fold-license.txt). Fleet archive geometry comes from [Shipyard](https://exoticspices.github.io/shipyard/).
+The homepage planet is adapted from [Deep-Fold's Pixel Planet Generator](https://deep-fold.itch.io/pixel-planet-generator) under the [retained MIT license](static/art/deep-fold-license.txt). Fleet Archive shows nine native attack previews with descriptions and current ship stats, based on the [attack concepts demo](https://claude.ai/artifact/MGcv9vP6d73pwcjQnhiCvD).

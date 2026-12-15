@@ -1,18 +1,110 @@
-<!doctype html><html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Match setup · Planet War</title>
-<link rel="stylesheet" href="/games/css/style.css">
-<script src="/static/api.js" defer></script><script src="/static/lobby.js" defer></script>
-</head><body data-pilot="PILOT_KEY"><header class="site"><a class="logo" href="/">‹ Main menu</a><button class="text-button" type="button" data-signout>Sign out</button></header>
-<main class="station"><h1>Match setup</h1><p id="notice" role="status"></p>
-<section id="waiting" hidden class="plan"><h2 id="roomTitle"></h2><p id="code"></p><p>Combat starts when a pilot joins. Unfilled rooms close after 10 minutes.</p><button id="cancel">Cancel room</button></section>
-<div class="setup" id="setup" hidden><section class="plan p"><h2>Deployment</h2>
-<p>Shift ships between fields. Keep at least one on each.</p>
-<div id="split"><div class="distribution"><b>Ship</b><b>Alpha</b><b>Beta</b></div></div>
-<p id="summary" aria-live="polite"></p><button id="defaults" class="ghost">Reset split</button></section>
-<section class="plan e"><h2>Multiplayer</h2>
-<div class="actions"><button data-mode="open">Host public</button><button data-mode="private">Host private</button></div>
-<form id="join"><input aria-label="Private room code" placeholder="Private code" maxlength="8" required pattern="[a-fA-F0-9]{8}"><button>Join</button></form>
-<h3>Public rooms</h3><div id="rooms"></div>
-<hr><button class="ghost" data-mode="solo">Play solo</button></section></div>
-</main></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Match setup · Planet War</title>
+    <link rel="stylesheet" href="/games/css/style.css" />
+    <script src="/games/js/config.js" defer></script>
+    <script src="/static/api.js" defer></script>
+    <script src="/static/lobby.js" defer></script>
+  </head>
+  <body data-pilot="PILOT_KEY">
+    <header class="site">
+      <a class="logo" href="/">‹ Main menu</a
+      ><button class="text-button" type="button" data-signout>Sign out</button>
+    </header>
+    <main class="station">
+      <h1>Match setup</h1>
+      <p id="notice" role="status"></p>
+      <section id="waiting" hidden class="plan">
+        <h2 id="roomTitle"></h2>
+        <p id="code"></p>
+        <h3>Your family</h3>
+        <p id="waitingFamily"></p>
+        <h3>Your equipped traits</h3>
+        <div id="waitingTraits" class="tr"></div>
+        <p>
+          You can edit your family, traits, and deployment before confirming
+          round 1. Traits stay hidden until combat starts. Unfilled rooms close
+          after 10 minutes.
+        </p>
+        <button id="cancel">Cancel room</button>
+      </section>
+      <div class="setup" id="setup" hidden>
+        <section class="plan p">
+          <h2>Prepare your fleet</h2>
+          <div class="preset-picker">
+            <label for="presetSelect">Saved preset</label
+            ><select id="presetSelect">
+              <option value="">
+                Choose a preset, or build your own
+              </option></select
+            ><button id="deletePreset" class="ghost" type="button" disabled>
+              Delete preset
+            </button>
+          </div>
+          <fieldset class="family-picker">
+            <legend>1. Choose a family</legend>
+            <div id="familyChoices" class="family-options"></div>
+          </fieldset>
+          <fieldset id="traitPicker" class="trait-picker" disabled>
+            <legend>2. Choose two traits</legend>
+            <p>
+              Choose two different traits. They stay hidden until the first
+              battle.
+            </p>
+            <div id="traitChoices" class="trait-options"></div>
+            <p id="traitCount" aria-live="polite">0 / 2 traits selected</p>
+          </fieldset>
+          <fieldset id="deploymentPicker" class="deployment-picker" disabled>
+            <legend>3. Default deployment (optional)</legend>
+            <p>
+              Share 20 energy across Alpha and Beta, with up to 10 ships on
+              each. You can change these choices before confirming round 1.
+            </p>
+            <div id="defaultDeployment" class="default-deployment"></div>
+            <p id="deploymentBudget" aria-live="polite">
+              Choose a family to plan your deployment.
+            </p>
+          </fieldset>
+          <form id="savePreset" class="preset-save">
+            <label for="presetName">Preset name</label
+            ><input
+              id="presetName"
+              maxlength="60"
+              placeholder="Name this fleet"
+              required
+            /><button id="savePresetButton" type="submit" disabled>
+              Save preset
+            </button>
+          </form>
+          <p class="note">
+            Each round starts with 20 energy. Unused energy expires. Survivors
+            count toward each battlefield’s 10-ship limit.
+          </p>
+        </section>
+        <section class="plan e">
+          <h2>Multiplayer</h2>
+          <div class="actions">
+            <button data-mode="open">Host public</button
+            ><button data-mode="private">Host private</button>
+          </div>
+          <form id="join">
+            <input
+              aria-label="Private room code"
+              placeholder="Private code"
+              maxlength="8"
+              required
+              pattern="[a-fA-F0-9]{8}"
+            /><button>Join</button>
+          </form>
+          <h3>Public rooms</h3>
+          <div id="rooms"></div>
+          <hr />
+          <button class="ghost" data-mode="solo">Play solo</button>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
