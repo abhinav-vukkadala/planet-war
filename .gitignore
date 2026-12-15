@@ -13,3 +13,15 @@ data/
 *.sqlite-wal
 .DS_Store
 .openai/
+
+node_modules/
+dist/
+data/
+.env
+.env.*
+*.pem
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.DS_Store
+.openai/

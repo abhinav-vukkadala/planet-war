@@ -92,7 +92,7 @@ function validatePlan(
   return { ships, attacks };
 }
 
-function traitPair(value) {
+function traitPair(value, family = "original") {
   if (
     !Array.isArray(value) ||
     value.length !== 2 ||
@@ -100,6 +100,12 @@ function traitPair(value) {
     !value.every((id) => typeof id === "string" && owns(TRAITS, id))
   ) {
     throw new RequestError("Choose exactly two different traits.");
+  }
+  const invalid = value.find(id => !traitAllowed(id, family));
+  if (invalid) {
+    const trait = TRAITS[invalid];
+    throw new RequestError(trait.name + " is only available to the " +
+      FAMILIES[trait.family].name + " family.");
   }
   return [...value];
 }
@@ -131,7 +137,7 @@ function familyChoice(value) {
 
 function startingSelection(body) {
   const family = familyChoice(body.family ?? "original"),
-    traits = traitPair(body.traits);
+    traits = traitPair(body.traits, family);
   const ships = shipOrder(body.ships ?? emptyOrder());
   if (
     ships.some(
@@ -227,7 +233,7 @@ function validateMove(data, side, body) {
   if (data.moves[side])
     throw new RequestError("You already confirmed this phase.", 409);
   if (data.stage === "traits") {
-    const traits = traitPair(body.traits);
+    const traits = traitPair(body.traits, data.families?.[side]);
     const changes = traits.filter(
       (id) => !data.traits[side].includes(id),
     ).length;
@@ -264,6 +270,7 @@ function validateMove(data, side, body) {
     );
     const traits = traitPair(
       body.traits ?? initial?.traits ?? data.traits[side],
+      family,
     );
     if (
       data.round > 1 &&

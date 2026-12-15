@@ -1,4 +1,4 @@
-import { copyFileSync, readFileSync, writeFileSync, readdirSync, mkdirSync } from "node:fs";
+import { existsSync, copyFileSync, readFileSync, writeFileSync, readdirSync, mkdirSync } from "node:fs";
 import { extname } from "node:path";
 import { createHash } from "node:crypto";
 
@@ -100,7 +100,7 @@ const simulation = `function simulate(plan,initialSeed,equipped={p:[],e:[]},opti
 const worker =
   config + "\n" + simulation + "\n" + readFileSync("worker/index.mjs", "utf8");
 const auth = readFileSync("worker/auth.mjs", "utf8");
-const manifest = JSON.parse(readFileSync('.openai/hosting.json', 'utf8'));
+const manifest = existsSync(".openai/hosting.json") && JSON.parse(readFileSync('.openai/hosting.json', 'utf8'));
 mkdirSync('dist/server', {recursive: true});
 mkdirSync('dist/.openai', {recursive: true});
 mkdirSync('dist/server/drizzle', {recursive: true});
@@ -109,8 +109,8 @@ for (const migration of readdirSync('drizzle').filter(file => file.endsWith('.sq
   copyFileSync('drizzle/' + migration, 'dist/server/drizzle/' + migration);
   copyFileSync('drizzle/' + migration, 'dist/drizzle/' + migration);
 }
-copyFileSync('.openai/hosting.json', 'dist/.openai/hosting.json');
-writeFileSync('dist/server/wrangler.json', JSON.stringify({
+if (manifest) copyFileSync('.openai/hosting.json', 'dist/.openai/hosting.json');
+if (manifest) writeFileSync('dist/server/wrangler.json', JSON.stringify({
   name: manifest.project_id,
   main: 'index.js',
   compatibility_date: '2026-01-01',

@@ -45,14 +45,18 @@ function draftError() {
 }
 
 function updateSetup() {
+  for (const id of selectedTraits)
+    if (!traitAllowed(id, selectedFamily)) selectedTraits.delete(id);
   el("traitPicker").disabled = !selectedFamily;
   el("deploymentPicker").disabled = !selectedFamily;
   el("traitCount").textContent = selectedTraits.size + " / 2 traits selected";
   el("traitChoices")
     .querySelectorAll("input")
     .forEach((input) => {
+      const allowed = traitAllowed(input.value, selectedFamily);
+      input.parentElement.hidden = !allowed;
       input.checked = selectedTraits.has(input.value);
-      input.disabled = selectedTraits.size === 2 && !input.checked;
+      input.disabled = !allowed || (selectedTraits.size === 2 && !input.checked);
     });
   const error = draftError(),
     valid = !error;

@@ -1,6 +1,6 @@
-# Planet War v25 — server guide
+# Planet War v27 — server guide
 
-This package contains the deployed source at commit ff2d630a819da930c8e59010a675261d90b7015d plus a local Node.js server adapter, npm commands and this guide. The live site runs a Worker with D1. Local development uses a separate SQLite database. No player records, passwords or deployment credentials are included.
+This package contains the deployed source at commit 80fff18cc2c21c0b3efc5770cb7d598b59114066 plus a local Node.js server adapter, npm commands and this guide. The live site runs a Worker with D1. Local development uses a separate SQLite database. No player records, passwords or deployment credentials are included.
 
 ## 1. Run your own copy
 

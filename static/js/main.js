@@ -357,6 +357,14 @@ function createInitialChoices(g) {
 function updateOrderBudget() {
   const g = matchState;
   if (!g || g.stage === "battle" || g.phase === "ended") return false;
+  if (editableSetup(g)) {
+    const family = selectedFamily(g);
+    for (const input of document.querySelectorAll("#roundTraits input")) {
+      const allowed = traitAllowed(input.value, family);
+      input.parentElement.hidden = !allowed;
+      if (!allowed) input.checked = false;
+    }
+  }
   const locked = submitting || g.submitted[g.mine];
   $("ordersForm")
     .querySelectorAll("input")
@@ -474,7 +482,7 @@ function updateOrderBudget() {
       .querySelectorAll("#roundTraits input")
       .forEach(
         (input) =>
-          (input.disabled = locked || (!input.checked && traits.length >= 2)),
+          (input.disabled = locked || input.parentElement.hidden || (!input.checked && traits.length >= 2)),
       );
     document
       .querySelectorAll("#roundFamilies input")
@@ -557,6 +565,7 @@ function createTraitChoices(g) {
   const container = document.createElement("div");
   container.className = "trait-options";
   for (const [id, trait] of Object.entries(TRAITS)) {
+    if (!traitAllowed(id, selectedFamily(g))) continue;
     const label = document.createElement("label"),
       input = document.createElement("input");
     const text = document.createElement("span"),

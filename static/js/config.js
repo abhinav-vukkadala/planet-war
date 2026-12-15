@@ -127,12 +127,25 @@ const TRAITS = {
     description:
       "Fire first when a new battle begins. Destroyed enemies cannot fire back. Cancels if both fleets have it.",
   },
+  "spotter": {
+    name: "Spotter",
+    family: "delta",
+    description: "Delta fighters fly as an escort, and the warship calls out targets for them.",
+  },
+  "kill-charge": {
+    name: "Kill Charge",
+    family: "halo",
+    description: "Halo cores feed on destruction, charging faster with every enemy ship that falls.",
+  },
   "lean-frames": {
     name: "Lean Frames",
+    family: "original",
     description:
       "Original Cruisers cost 4 energy to deploy. Each still deals 5 planet damage.",
   },
 };
+const traitAllowed = (id, family) =>
+  !TRAITS[id].family || TRAITS[id].family === family;
 const shipCost = (ci, traits = [], family = "original") =>
   family === "original" && ci === 0 && traits.includes("lean-frames")
     ? 4

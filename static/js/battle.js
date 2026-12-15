@@ -142,13 +142,26 @@ function volley(sides, fields) {
       if (!targets.length) continue;
       for (const ship of alive(side, fi)) {
         const delay = FIRE_AT[ship.ci] + n[ship.ci]++ * 120;
+        // Lock one target when the first dart launches, even if the escort
+        // loses its warship while the remaining darts are in flight.
+        let lock;
+        const spotting = ship.family === "delta" && ship.ci === 2 &&
+          EQUIPPED[side].includes("spotter");
         for (const attack of attacksFor(ship, targets)) {
           const at = delay + attack.delay;
           longest = Math.max(longest, at);
-          later(
-            () => fire(ship, attack.target, attack.damage, attack.carry),
-            at,
-          );
+          later(() => {
+            if (spotting && !lock) {
+              const enemies = alive(foe, fi);
+              if (!enemies.length) return;
+              const escorted = alive(side, fi).some(s => s.family === "delta" && s.ci === 0);
+              lock = escorted
+                ? enemies.reduce((a,b) => b.hp < a.hp ? b : a)
+                : attack.target;
+            }
+            const damage = typeof attack.damage === "function" ? attack.damage() : attack.damage;
+            fire(ship, lock || attack.target, damage, attack.carry);
+          }, at);
         }
       }
     }
@@ -184,20 +197,29 @@ function attacksFor(ship, targets) {
   }
   const engagement =
     Math.max(1, FIELD_ROUNDS[ship.fi] || 1) + (SINGLE_ROUND ? 0 : round - 1);
-  const multiplier =
-    ship.family === "halo" ? Math.min(2, 0.8 + 0.2 * (engagement - 1)) : 1;
+  // Miss rolls stay independent. Evaluate the ramp at launch so kills
+  // earlier in this volley count. Each simulation contains one battle.
+  const haloDamage = (splash = false) => {
+    const kills = EQUIPPED[ship.side].includes("kill-charge")
+      ? ships.filter(s => s.fi === ship.fi && s.side === foe && !s.alive).length
+      : 0;
+    const percent = Math.min(200, 80 + 20 * (engagement - 1) + 8 * kills);
+    const hundredths = Math.round(c.dmg * percent);
+    return (splash ? Math.round(hundredths / 2) : hundredths) / 100;
+  };
+  const haloRoll = () => roll(1) ? haloDamage : 0;
   if (ship.family === "halo" && ship.ci < 2) {
     const pool = [...targets],
       attacks = [],
       count = ship.ci === 0 ? 4 : 3;
     for (let i = 0; i < count && pool.length; i++) {
       const [target] = pool.splice(Math.floor(R() * pool.length), 1);
-      attacks.push(attack(target, roll(c.dmg * multiplier), i * 80));
+      attacks.push(attack(target, haloRoll(), i * 80));
     }
     return attacks;
   }
   const target = pick(),
-    damage = roll(c.dmg * multiplier);
+    damage = ship.family === "halo" ? haloRoll() : roll(c.dmg);
   const formation = ships.filter(
     (unit) => unit.side === foe && unit.fi === ship.fi,
   );
@@ -215,7 +237,7 @@ function attacksFor(ship, targets) {
     );
     return [
       attack(target, damage),
-      ...neighbors.map((unit) => attack(unit, Math.round(damage * 50) / 100)),
+      ...neighbors.map((unit) => attack(unit, damage ? () => haloDamage(true) : 0)),
     ];
   }
   return [attack(target, damage, 0, true)];
