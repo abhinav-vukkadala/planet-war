@@ -48,6 +48,7 @@ function reset() {
       });
   });
   if (!headless) for (let i = 0; i < 3; i++) ships.forEach(orbit);
+  setOwner();
   state = "ready";
   if (headless) return;
   $("over").classList.remove("on");
@@ -79,7 +80,15 @@ function start() {
         if (event.type === "shot") {
           const shooter = byId.get(event.ship),
             target = byId.get(event.target);
-          if (shooter && target) fire(shooter, target, 0);
+          if (shooter && target) {
+            const art = fleetAttack(shooter.family,shooter.ci,shooter.side);
+            if (!art) fire(shooter, target, 0);
+            else if (shooter.artRound !== round) {
+              // One sheet sequence already contains all projectiles in this volley.
+              shooter.artRound = round;
+              shots.push({kind:"fleet",s:shooter,t:target,art,age:0});
+            }
+          }
         }
         if (event.type === "hit") {
           const target = byId.get(event.target);
@@ -387,6 +396,11 @@ function die(t) {
   t.alive = false;
   booms.push({ x: Math.round(t.x), y: Math.round(t.y), t: 0, big: true });
   shake = Math.max(shake, t.ci === 0 ? 7 : t.ci === 1 ? 4 : 2.5);
+  if (fleetSheets[t.family]?.breakup.naturalWidth) {
+    debris.push({sheet:fleetSheets[t.family].breakup,row:fleetRow(t.ci,t.side),
+      x:t.x,y:t.y,flip:t.face !== (t.side === "p" ? 1 : -1),age:0});
+    return;
+  }
   const img = shipSprite(t.side, t.ci, t.family, 0),
     w2 = Math.ceil(img.width / 2),
     h2 = Math.ceil(img.height / 2);

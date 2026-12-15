@@ -5,6 +5,7 @@
     "node": ">=24"
   },
   "scripts": {
+    "test": "node build.mjs && node test-rules.mjs",
     "build": "node build.mjs",
     "start": "node build.mjs && node server.mjs"
   }

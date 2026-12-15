@@ -6,12 +6,15 @@
     <meta name="theme-color" content="#060913" />
     <title>Pilot login · Planet War</title>
     <link rel="stylesheet" href="/static/style.css" />
+    <script src="/static/menu-stars.js" defer></script>
     <script src="/static/api.js" defer></script>
     <script src="/static/account.js" defer></script>
   </head>
   <body class="menu-body">
     <main class="game-menu game-menu--auth">
-      <div class="menu-world" aria-hidden="true"></div>
+      <div class="menu-world" aria-hidden="true">
+        <canvas class="menu-starfield"></canvas>
+      </div>
       <div class="menu-shell">
         <a class="back menu-back" href="/">Main menu</a>
         <div class="menu-heading">

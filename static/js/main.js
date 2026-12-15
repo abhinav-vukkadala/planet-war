@@ -28,6 +28,17 @@ function frame() {
     here.filter((s) => Math.sin(s.a) >= 0).forEach(drawShip);
   });
   debris = debris.filter((d) => {
+    if (d.sheet) {
+      const frame = fleetArt.breakup_ticks_60fps.findLastIndex(t => t <= d.age);
+      if (d.age++ >= 82) return false;
+      ctx.save();
+      ctx.imageSmoothingEnabled = false;
+      ctx.translate(Math.round(d.x),Math.round(d.y));
+      if (d.flip) ctx.scale(-1,1);
+      ctx.drawImage(d.sheet,frame*128,d.row*80,128,80,-64,-40,128,80);
+      ctx.restore();
+      return true;
+    }
     d.x += d.vx;
     d.y += d.vy;
     d.vx *= 0.985;
@@ -61,7 +72,7 @@ function frame() {
     return m.life > 0;
   });
   shots = shots.filter(stepShot);
-  drawKamikazes();
+  drawPlanetaryStrikes();
   booms = booms.filter((b) => {
     b.t++;
     const r = b.big ? b.t / 1.6 : b.t / 3,
@@ -113,7 +124,7 @@ let draftRevision = 0,
 let roundLogKey = "",
   departures = [];
 
-function drawKamikazes() {
+function drawPlanetaryStrikes() {
   if (!matchState?.battle || matchState.stage !== "battle") return;
   for (const ship of departures) {
     const duration = 50,
@@ -249,7 +260,7 @@ function showShips(g) {
     FAMILY_BY_SIDE[side] =
       battle?.families?.[side] || g.families?.[side] || "original";
   }
-  SINGLE_ROUND = g.rulesVersion >= 3;
+  SINGLE_ROUND = g.rulesVersion === 3;
   FIRST_STRIKE_FIELDS = battle?.firstStrikeFields || [true, true];
   FIELD_ROUNDS = battle?.fieldRounds || [1, 1];
   REPLAY = g.rulesVersion >= 3 && battle ? battle.events : null;
@@ -438,6 +449,11 @@ function updateOrderBudget() {
         );
       }
       valid = valid && amounts.every((input) => input.checkValidity());
+    } else if (g.stage === "attack" && g.rulesVersion >= 4) {
+      const held = chosen.filter((row, fi) =>
+        g.fleets[g.mine][fi].length > row.reduce((a,b) => a+b, 0)).length;
+      text = (costs[0]+costs[1]) + " planet damage · " + held + " held · " + held + " trait swaps";
+      $("submitOrders").textContent = costs.some(Boolean) ? "Confirm planetary strike" : "Station all ships";
     } else if (g.stage === "attack" && !g.rules.attackPerBattlefield) {
       valid = valid && costs[0] + costs[1] <= 5;
       text = "Attack energy: " + (costs[0] + costs[1]) + " / 5";
@@ -568,12 +584,12 @@ function createShipChoices(g, draft = g.draft) {
     fieldset.className = "ship-orders";
     legend.textContent = field.name;
     fieldset.append(legend);
-    const kinds = g.rulesVersion >= 3 ? ["ships", "attacks"] : ["ships"];
+    const kinds = g.rulesVersion === 3 ? ["ships", "attacks"] : ["ships"];
     for (const kind of kinds) {
       const attacking = kind === "attacks" || g.stage === "attack";
       if (g.rulesVersion >= 3) {
         const heading = document.createElement("h3");
-        heading.textContent = attacking ? "Kamikaze attack" : "Buy ships";
+        heading.textContent = attacking ? "Planetary strike" : "Buy ships";
         fieldset.append(heading);
         if (
           attacking &&
@@ -583,7 +599,7 @@ function createShipChoices(g, draft = g.draft) {
           const note = document.createElement("p");
           note.className = "note";
           note.textContent =
-            "Requires exclusive control at the start of this round.";
+            g.fleets[g.mine === "p" ? "e" : "p"][fi].length ? "Enemy control" : "Unclaimed";
           fieldset.append(note);
           continue;
         }
@@ -596,7 +612,7 @@ function createShipChoices(g, draft = g.draft) {
         const available = g.fleets[g.mine][fi].filter(
           (unit) => shipClass(unit) === ci,
         ).length;
-        text.textContent = ship.name + " · " + cost + " energy";
+        text.textContent = ship.name + " · " + cost + (attacking && g.rulesVersion >= 4 ? " damage · " + available + " available" : " energy");
         input.type = "number";
         input.min = "0";
         input.step = "1";
@@ -659,10 +675,14 @@ function showOrders(g) {
           ? g.rulesVersion >= 3
             ? "Plan round " + g.round
             : "Deploy reinforcements"
-          : "Attack enemy planet";
+          : "Planetary strike";
       $("ordersHelp").textContent =
-        g.rulesVersion >= 3
-          ? "Spend up to 20 energy across both battlefields. Buy reinforcements or launch kamikaze attacks from a battlefield you exclusively controlled at the start of the round. Attacking ships leave before combat; the lowest-HP ships of each type go first. Unused energy expires."
+        g.rulesVersion >= 4
+          ? g.stage === "deploy"
+            ? "Spend up to 20 energy across both battleworlds. Fleets fight until one side remains or both are destroyed. Choose planetary strikes after combat."
+            : "Enter how many ships to send to the enemy planet. They deal damage and are lost. The rest stay stationed. Sending every ship leaves that world unclaimed. Each world you keep allows one trait swap."
+          : g.rulesVersion >= 3
+          ? "Spend up to 20 energy across both battlefields. Buy reinforcements or launch planetary strikes from a battlefield you exclusively controlled at the start of the round. Attacking ships leave before combat; the lowest-HP ships of each type go first. Unused energy expires."
           : g.stage === "deploy"
             ? "Deploy ships to either battlefield. " +
               (g.rules.carryEnergy
@@ -675,7 +695,7 @@ function showOrders(g) {
           ? g.rulesVersion >= 3
             ? "Confirm plan"
             : "Confirm deployment"
-          : "Confirm attack";
+          : "Confirm planetary strike";
       createShipChoices(g);
     }
   }
@@ -692,7 +712,7 @@ function showOrders(g) {
 
 function showRoundLog(g) {
   const logs = g.roundLog || [],
-    key = logs.map((log) => log.round).join(",");
+    key = logs.map((log) => log.round + ":" + log.departures?.length).join(",");
   if (roundLogKey === key) return;
   roundLogKey = key;
   if (!logs.length) return;
@@ -759,7 +779,7 @@ function showRoundLog(g) {
             ? " · Your control"
             : foe
               ? " · Enemy control"
-              : " · Empty");
+              : " · Unclaimed");
       tile.append(name, count);
       fields.append(tile);
     });
@@ -835,7 +855,7 @@ function applyMatch(g) {
   if (g.rulesVersion && g.stage !== "battle") {
     const titles = {
       deploy: g.rulesVersion >= 3 ? "Planning" : "Deployment",
-      attack: "Planet attack",
+      attack: "Planetary strike",
       traits: "Trait selection",
     };
     $("status").textContent = titles[g.stage];

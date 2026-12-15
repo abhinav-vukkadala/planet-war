@@ -3143,13 +3143,6 @@ body {
   position: absolute;
   inset: 0;
 }
-.game-menu--auth .menu-world:before {
-  background:
-    radial-gradient(#ffeccc 1px, transparent 1.4px) 5px 8px/129px 107px,
-    radial-gradient(#a1b3de 1px, transparent 1px) 11px 20px/73px 83px,
-    radial-gradient(#7165a3 1px, transparent 1px) 0 0/49px 57px;
-  opacity: 0.7;
-}
 .menu-starfield {
   position: absolute;
   inset: 0;

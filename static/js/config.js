@@ -130,7 +130,7 @@ const TRAITS = {
   "lean-frames": {
     name: "Lean Frames",
     description:
-      "Original Cruisers cost 4 energy to deploy. Planet attacks still cost 5 and deal 5 damage.",
+      "Original Cruisers cost 4 energy to deploy. Each still deals 5 planet damage.",
   },
 };
 const shipCost = (ci, traits = [], family = "original") =>

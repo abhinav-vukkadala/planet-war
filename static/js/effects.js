@@ -9,6 +9,28 @@ function stepShot(sh) {
   sh.age++;
   const a = sh.age;
   if (a < 1) return true;
+  if (sh.kind === "fleet") {
+    const {s,t,art} = sh;
+    const [x,y] = art.shooter_anchor;
+    const first = art.damage_events[0];
+    const [u,v] = art.targets[first.target];
+    // Match the first impact to the existing simulation clock, then play the tail.
+    const impactTick = s.family === "halo" ? 19 : [31,38,9][s.ci];
+    const frame = Math.floor(a <= impactTick
+      ? (a-1)*first.frame/(impactTick-1)
+      : first.frame+(a-impactTick)*1000/(60*fleetArt.frame_ms_attacks));
+    if (frame >= art.frames) return false;
+    const dx = t.x-s.x, dy = t.y-s.y;
+    const scale = Math.hypot(dx,dy)/Math.hypot(u-x,v-y);
+    ctx.save();
+    ctx.translate(s.x,s.y);
+    ctx.rotate(Math.atan2(dy,dx)-Math.atan2(v-y,u-x));
+    ctx.scale(scale,scale);
+    ctx.translate(-x,-y);
+    drawFleetAttack(ctx,s.family,art,frame);
+    ctx.restore();
+    return true;
+  }
   const tx = sh.t.x,
     ty = sh.t.y;
   if (sh.kind === "bolt") {

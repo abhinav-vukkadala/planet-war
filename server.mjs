@@ -2,7 +2,7 @@ import { mkdirSync, readdirSync, readFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { dirname } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { handleRequest } from "./dist/game.mjs";
+import { handleRequest } from "./dist/server/index.js";
 
 const port = Number(process.env.PORT ?? 3000);
 const origin = new URL(process.env.PUBLIC_URL ?? `http://localhost:${port}`)
@@ -29,7 +29,7 @@ function transaction(work) {
   }
 }
 
-const migrations = new URL("./migrations/", import.meta.url);
+const migrations = new URL("./drizzle/", import.meta.url);
 transaction(() => {
   const applied = sqlite.prepare(
     "SELECT 1 FROM schema_migrations WHERE name = ?",
@@ -101,6 +101,6 @@ createServer(async (incoming, outgoing) => {
     if (outgoing.headersSent) outgoing.destroy();
     else outgoing.writeHead(500).end("Could not complete that request.");
   }
-}).listen(port, "0.0.0.0", () => {
+}).listen(port, process.env.HOST ?? "127.0.0.1", () => {
   console.log(`Planet War is listening on port ${port}`);
 });

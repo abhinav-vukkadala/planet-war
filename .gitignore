@@ -1,3 +1,15 @@
 dist/
 node_modules/
 data/
+
+node_modules/
+dist/
+data/
+.env
+.env.*
+*.pem
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.DS_Store
+.openai/

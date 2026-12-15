@@ -220,3 +220,42 @@ const nose = (s) => [
   Math.round(s.x + (s.face * shipSprite(s.side, s.ci, s.family, 0).width) / 2),
   Math.round(s.y),
 ];
+
+// The sheets list small ships first, while the game lists large ships first.
+const fleetSheets = {};
+const fleetRow = (ci, side) => (2 - ci) * 2 + Number(side === "e");
+for (const family of ["delta", "halo"]) {
+  const atlas = fleetSheets[family] = {};
+  for (const kind of ["ships", "attacks", "breakup"]) {
+    const image = atlas[kind] = new Image();
+    if (kind === "ships") image.onload = () => {
+      for (const side of ["p","e"]) for (const ci of [0,1,2]) {
+        const row = fleetRow(ci,side);
+        const [w,h] = Object.values(fleetArt.families[family].ships).find(s=>s.row===row).size;
+        familySprites[family][side][ci] = [0,1].map(frame => {
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const context = canvas.getContext("2d");
+          // The orbit renderer expects all cached hulls facing right.
+          if (side === "e") {
+            context.translate(w,0);
+            context.scale(-1,1);
+          }
+          context.drawImage(image,frame*48+24-w/2,row*32+16-Math.floor(h/2),w,h,0,0,w,h);
+          return canvas;
+        });
+      }
+    };
+    image.src = "/games/assets/sprites/" + family + "_" + kind + ".png";
+  }
+}
+function fleetAttack(family,ci,side) {
+  if (!fleetSheets[family]?.attacks.naturalWidth) return null;
+  const row = fleetRow(ci,side);
+  return Object.values(fleetArt.families[family].attacks).find(a=>a.row===row);
+}
+function drawFleetAttack(context, family, attack, frame) {
+  context.imageSmoothingEnabled = false;
+  context.drawImage(fleetSheets[family].attacks,frame*200,attack.row*90,200,90,0,0,200,90);
+}

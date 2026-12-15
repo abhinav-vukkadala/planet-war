@@ -1,47 +1,86 @@
-# Planet War
+# Planet War v25 — server guide
 
-Planet War is a browser strategy game. Choose Original, Delta, or Halo, select two different traits, then join a public room, invite a friend with a private code, or play solo. Save named presets containing your family, traits, and default Alpha/Beta allocations. Both players start with no ships. The server resolves each round and sends the battle log for animation.
+This package contains the deployed source at commit ff2d630a819da930c8e59010a675261d90b7015d plus a local Node.js server adapter, npm commands and this guide. The live site runs a Worker with D1. Local development uses a separate SQLite database. No player records, passwords or deployment credentials are included.
 
-Before confirming round 1, you can adjust your family, traits, and deployment. The family stays fixed afterward; later trait changes follow battlefield control limits. Presets are saved to your account.
+## 1. Run your own copy
 
-The five traits are Reinforced Hulls, Evasive Pilots, Targeting Computers, First Strike, and Lean Frames. Players always equip two different traits. Opponent traits reveal when combat starts. After each attack turn, a battlefield counts as controlled only if it has at least one surviving friendly ship and no enemy ships. Exclusively holding zero, one, or both battlefields allows zero, one, or two optional trait switches. Changes stay hidden until the next battle.
+1. Extract the ZIP. Keep an untouched copy as a backup.
+2. Install Node.js 24 LTS from https://nodejs.org/ with npm. Reopen your terminal.
+3. Open the extracted planet-war folder in VS Code. Choose Terminal → New Terminal. Check that package.json is in this folder.
+4. Run these commands one at a time. There are no packages to install.
 
-Each round gives each player 20 energy shared across Alpha and Beta. Unused energy expires. Each battlefield holds up to 10 friendly ships, including survivors. Both players plan simultaneously for 60 seconds and can confirm early; timeout locks the latest valid saved plan.
+   ```sh
+   node --version
+   npm test
+   npm start
+   ```
 
-Kamikaze attacks share that planning window and energy budget. Only ships on a battlefield exclusively controlled at the start of the round can attack the enemy homeworld. They deal their normal energy cost as damage and are lost. Lean Frames reduces an Original Cruiser's deployment cost to 4, but its kamikaze cost and damage stay at 5. Homeworlds start at 30 HP; simultaneous destruction is a draw.
+5. Open http://localhost:3000 in Chrome or Edge. Use localhost consistently so the login cookie and origin match. Create a local test account with a 3–22 character username (letters, numbers, underscore or hyphen) and a password of 10–128 characters. Use a different password from your real accounts.
+6. Try solo play. For multiplayer use a second browser profile with another test account, host a room in one and join it in the other. Check deployment, combat, planetary strikes and trait limits.
+7. Press Ctrl+C in the terminal to stop the server. Local progress stays in data/planet-war.sqlite. Back up the entire data folder while stopped before schema changes.
 
-Every surviving combat ship attacks once per round. Survivors keep their remaining HP and their battlefield. First Strike applies only when a new fight starts, and cancels if both sides have it. Trait changes preserve a surviving ship's health percentage when Reinforced Hulls is equipped or removed.
+If npm is blocked by PowerShell, use npm.cmd or run node build.mjs followed by node test-rules.mjs and then node server.mjs. If port 3000 is busy, set PORT before starting (PowerShell `$env:PORT="3100"` or macOS/Linux `export PORT=3100`) and use that port in the browser.
 
-## Run locally
+## 2. Edit and test
 
-Install Node.js 24 or newer. From the project folder, run:
+| File | Purpose |
+| --- | --- |
+| worker/index.mjs | Server API, TURN_RULES, MOVE_MS, deployment validation, CPU, phase changes, planetary strikes and trait limits |
+| worker/auth.mjs | Signup, login, password hashing and sessions |
+| static/js/config.js | Ship families, costs, stats and traits shared by server and client |
+| static/js/battle.js | Combat simulation and browser replay |
+| static/js/main.js | Orders, client checks and match display |
+| static/js/sprites.js, static/js/effects.js, static/hangar.js | Sprite loading, effects and hangar |
+| static/assets/sprites/ | Delta and Halo PNG sheets and frame metadata |
+| pages/ and static/ | HTML, visual styles and other browser code |
+| drizzle/ | Numbered SQL migrations |
+| server.mjs | Node HTTP and SQLite adapter for your own machine or host |
+| build.mjs | Bundles the Worker and browser assets into dist/ |
+| test-rules.mjs | Battle and multiplayer regression tests |
 
-```sh
-npm start
+For example, to give new planets 40 HP, change planetHealth from 30 to 40 in TURN_RULES in worker/index.mjs. Search the project for 30 and update relevant help text and starting-health expectations in test-rules.mjs, including expected HP after damage. Leave unrelated values alone. Start a new match to see the change. Existing matches store their rules.
+
+1. Stop the server. Edit source files and save. Never edit dist/ because every build regenerates it.
+2. Keep server checks, browser limits, descriptions and tests consistent. For database changes add the next numbered SQL file, such as drizzle/0003_example.sql. Existing migrations run once.
+3. Run npm test. Fix any failures before continuing. Run npm start, reload the browser and test a fresh game. Repeat after each edit.
+
+## 3. Update the existing ChatGPT Site
+
+1. Stop the local server. Make a copy of the project folder for sharing. Exclude data/, dist/, node_modules/, .git/, private keys, logs and any .env files. Keep .openai/hosting.json, which identifies the existing site, and all source and migration files. Show hidden files if needed.
+2. Compress the copied folder to a ZIP. Upload it in this chat with the changes you want published and the URL https://planet-war-orbital-command.purple-vole-1531.chatgpt.site/ . Ask to compare with the latest site source, preserve newer changes, test and publish to the existing site.
+3. Publishing requires site editor access. The hosted entry point is worker/index.mjs. Edits only to server.mjs affect the standalone Node server. The local database is never synced to D1.
+4. After publishing, verify login and a new match. Keep the previous version for rollback. Reverting code does not reverse database migrations.
+
+## 4. Optional self-hosting on a Linux server
+
+Use a host with persistent disk, Node 24, a domain pointed at the host, and an HTTPS reverse proxy such as Caddy. Use a dedicated unprivileged account called planetwar. Keep source outside public web directories. Copy the project to /opt/planet-war and give the account write access to dist/ and /var/lib/planet-war. Run npm test from the project folder. Create a systemd service at /etc/systemd/system/planet-war.service, replacing game.example.com with your own domain.
+
+```ini
+[Unit]
+Description=Planet War
+After=network.target
+
+[Service]
+User=planetwar
+WorkingDirectory=/opt/planet-war
+Environment=PUBLIC_URL=https://game.example.com
+Environment=DATABASE_PATH=/var/lib/planet-war/planet-war.sqlite
+Environment=PORT=3000
+ExecStart=/usr/bin/node server.mjs
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
 ```
 
-Open http://localhost:3000 and choose **Play** to create a Planet War account. For a two-player test, open it in two separate browser profiles, create an account in each, and share the private room code.
+Check the Node path with command -v node and adjust ExecStart. Run node build.mjs before starting. Run sudo systemctl daemon-reload and sudo systemctl enable --now planet-war. Configure Caddy with this site block and reload it.
 
-The server initializes the SQLite database at `data/planet-war.sqlite` and applies the SQL migrations on startup. Node provides SQLite support, and the project has no npm dependencies.
+```
+game.example.com {
+    reverse_proxy 127.0.0.1:3000
+}
+```
 
-## Host on your server
+Expose only HTTPS and HTTP for the website. Use the exact public HTTPS origin in PUBLIC_URL. The Node adapter uses the socket address for login throttling, so behind a proxy all visitors share the same limit. Configure trusted proxy handling and per-client throttling before opening signup to a wider audience. Use one Node process with this SQLite adapter.
 
-Run the Node app behind HTTPS. Keep the database on a persistent disk. Set these environment variables for your host:
-
-| Variable | Purpose | Example |
-| --- | --- | --- |
-| `PORT` | Port where Node listens | `3000` |
-| `PUBLIC_URL` | Your public HTTPS origin, used to validate browser requests | `https://planetwar.example.com` |
-| `DATABASE_PATH` | Path on a persistent disk where the Node process can write | `/srv/planet-war/data/planet-war.sqlite` |
-
-Run `npm start` from the repository root. Use one running app instance backed by the SQLite file. On AWS, an EC2 instance with a persistent EBS volume is one option.
-
-## Source
-
-- `pages/` and `static/` contain the frontend, combat animation, fonts, and art.
-- `game/` contains account, room, and battle handlers.
-- `migrations/` contains the database schema.
-- `server.mjs` starts the web server and connects it to SQLite.
-- `build.mjs` bundles the frontend and shared combat rules.
-
-The homepage planet is adapted from [Deep-Fold's Pixel Planet Generator](https://deep-fold.itch.io/pixel-planet-generator) under the [retained MIT license](static/art/deep-fold-license.txt). Fleet Archive shows nine native attack previews with descriptions and current ship stats, based on the [attack concepts demo](https://claude.ai/artifact/MGcv9vP6d73pwcjQnhiCvD).
+For updates, back up the database while the service is stopped, copy the edited source, run npm test, restart with sudo systemctl restart planet-war and check sudo systemctl status planet-war. Keep the external database directory across releases. This deployment has separate accounts and matches from the ChatGPT Site.

@@ -51,7 +51,7 @@ function hud() {
           ? "Held by " + labels.p
           : sum.e.n
             ? "Held by " + labels.e
-            : "Empty";
+            : "Unclaimed";
     const comp = (side, s) =>
       s.by
         .map((c, ci) =>

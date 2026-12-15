@@ -1,0 +1,674 @@
+{
+ "frame_ms_attacks": 50,
+ "idle_swap_ms": 500,
+ "breakup_ticks_60fps": [
+  0,
+  2,
+  5,
+  8,
+  12,
+  16,
+  20,
+  26,
+  32,
+  40,
+  50,
+  62,
+  76
+ ],
+ "note": "Row order in every sheet: for each ship, player row (cyan, faces right) then enemy row (red, mirrored, faces left).",
+ "families": {
+  "delta": {
+   "ships": {
+    "delta_fighter_player": {
+     "row": 0,
+     "size": [
+      20,
+      14
+     ]
+    },
+    "delta_fighter_enemy": {
+     "row": 1,
+     "size": [
+      20,
+      14
+     ]
+    },
+    "delta_cruiser_player": {
+     "row": 2,
+     "size": [
+      32,
+      21
+     ]
+    },
+    "delta_cruiser_enemy": {
+     "row": 3,
+     "size": [
+      32,
+      21
+     ]
+    },
+    "delta_warship_player": {
+     "row": 4,
+     "size": [
+      46,
+      29
+     ]
+    },
+    "delta_warship_enemy": {
+     "row": 5,
+     "size": [
+      46,
+      29
+     ]
+    }
+   },
+   "breakup": {
+    "delta_fighter_player": {
+     "row": 0
+    },
+    "delta_fighter_enemy": {
+     "row": 1
+    },
+    "delta_cruiser_player": {
+     "row": 2
+    },
+    "delta_cruiser_enemy": {
+     "row": 3
+    },
+    "delta_warship_player": {
+     "row": 4
+    },
+    "delta_warship_enemy": {
+     "row": 5
+    }
+   },
+   "attacks": {
+    "delta_fighter_player": {
+     "row": 0,
+     "frames": 12,
+     "shooter_anchor": [
+      46,
+      45
+     ],
+     "targets": [
+      [
+       155,
+       45
+      ]
+     ],
+     "damage_events": [
+      {
+       "ms": 210,
+       "frame": 4,
+       "target": 0
+      },
+      {
+       "ms": 210,
+       "frame": 4,
+       "target": 0
+      },
+      {
+       "ms": 400,
+       "frame": 8,
+       "target": 0
+      },
+      {
+       "ms": 400,
+       "frame": 8,
+       "target": 0
+      }
+     ],
+     "screen_shake_ms": null
+    },
+    "delta_fighter_enemy": {
+     "row": 1,
+     "frames": 12,
+     "shooter_anchor": [
+      154,
+      45
+     ],
+     "targets": [
+      [
+       45,
+       45
+      ]
+     ],
+     "damage_events": [
+      {
+       "ms": 210,
+       "frame": 4,
+       "target": 0
+      },
+      {
+       "ms": 210,
+       "frame": 4,
+       "target": 0
+      },
+      {
+       "ms": 400,
+       "frame": 8,
+       "target": 0
+      },
+      {
+       "ms": 400,
+       "frame": 8,
+       "target": 0
+      }
+     ],
+     "screen_shake_ms": null
+    },
+    "delta_cruiser_player": {
+     "row": 2,
+     "frames": 22,
+     "shooter_anchor": [
+      46,
+      45
+     ],
+     "targets": [
+      [
+       150,
+       32
+      ],
+      [
+       164,
+       60
+      ]
+     ],
+     "damage_events": [
+      {
+       "ms": 650,
+       "frame": 13,
+       "target": 0
+      },
+      {
+       "ms": 740,
+       "frame": 15,
+       "target": 1
+      },
+      {
+       "ms": 830,
+       "frame": 17,
+       "target": 0
+      },
+      {
+       "ms": 920,
+       "frame": 18,
+       "target": 1
+      }
+     ],
+     "screen_shake_ms": null
+    },
+    "delta_cruiser_enemy": {
+     "row": 3,
+     "frames": 22,
+     "shooter_anchor": [
+      154,
+      45
+     ],
+     "targets": [
+      [
+       50,
+       32
+      ],
+      [
+       36,
+       60
+      ]
+     ],
+     "damage_events": [
+      {
+       "ms": 650,
+       "frame": 13,
+       "target": 0
+      },
+      {
+       "ms": 740,
+       "frame": 15,
+       "target": 1
+      },
+      {
+       "ms": 830,
+       "frame": 17,
+       "target": 0
+      },
+      {
+       "ms": 920,
+       "frame": 18,
+       "target": 1
+      }
+     ],
+     "screen_shake_ms": null
+    },
+    "delta_warship_player": {
+     "row": 4,
+     "frames": 17,
+     "shooter_anchor": [
+      46,
+      45
+     ],
+     "targets": [
+      [
+       148,
+       45
+      ],
+      [
+       180,
+       49
+      ]
+     ],
+     "damage_events": [
+      {
+       "ms": 420,
+       "frame": 8,
+       "target": 0
+      },
+      {
+       "ms": 445,
+       "frame": 9,
+       "target": 1
+      }
+     ],
+     "screen_shake_ms": [
+      420,
+      560
+     ]
+    },
+    "delta_warship_enemy": {
+     "row": 5,
+     "frames": 17,
+     "shooter_anchor": [
+      154,
+      45
+     ],
+     "targets": [
+      [
+       52,
+       45
+      ],
+      [
+       20,
+       49
+      ]
+     ],
+     "damage_events": [
+      {
+       "ms": 420,
+       "frame": 8,
+       "target": 0
+      },
+      {
+       "ms": 445,
+       "frame": 9,
+       "target": 1
+      }
+     ],
+     "screen_shake_ms": [
+      420,
+      560
+     ]
+    }
+   },
+   "ships_cell": [
+    48,
+    32
+   ],
+   "ships_frames": 2,
+   "breakup_cell": [
+    128,
+    80
+   ],
+   "breakup_frames": 13,
+   "attacks_cell": [
+    200,
+    90
+   ]
+  },
+  "halo": {
+   "ships": {
+    "shard_player": {
+     "row": 0,
+     "size": [
+      18,
+      16
+     ]
+    },
+    "shard_enemy": {
+     "row": 1,
+     "size": [
+      18,
+      16
+     ]
+    },
+    "broken_player": {
+     "row": 2,
+     "size": [
+      32,
+      20
+     ]
+    },
+    "broken_enemy": {
+     "row": 3,
+     "size": [
+      32,
+      20
+     ]
+    },
+    "halo_large_player": {
+     "row": 4,
+     "size": [
+      46,
+      28
+     ]
+    },
+    "halo_large_enemy": {
+     "row": 5,
+     "size": [
+      46,
+      28
+     ]
+    }
+   },
+   "breakup": {
+    "shard_player": {
+     "row": 0
+    },
+    "shard_enemy": {
+     "row": 1
+    },
+    "broken_player": {
+     "row": 2
+    },
+    "broken_enemy": {
+     "row": 3
+    },
+    "halo_large_player": {
+     "row": 4
+    },
+    "halo_large_enemy": {
+     "row": 5
+    }
+   },
+   "attacks": {
+    "shard_player": {
+     "row": 0,
+     "frames": 21,
+     "shooter_anchor": [
+      46,
+      45
+     ],
+     "targets": [
+      [
+       155,
+       45
+      ],
+      [
+       155,
+       25
+      ],
+      [
+       155,
+       65
+      ]
+     ],
+     "damage_events": [
+      {
+       "ms": 720,
+       "frame": 14,
+       "target": 0
+      },
+      {
+       "ms": 780,
+       "frame": 16,
+       "target": 1
+      },
+      {
+       "ms": 780,
+       "frame": 16,
+       "target": 2
+      }
+     ],
+     "screen_shake_ms": null
+    },
+    "shard_enemy": {
+     "row": 1,
+     "frames": 21,
+     "shooter_anchor": [
+      154,
+      45
+     ],
+     "targets": [
+      [
+       45,
+       45
+      ],
+      [
+       45,
+       25
+      ],
+      [
+       45,
+       65
+      ]
+     ],
+     "damage_events": [
+      {
+       "ms": 720,
+       "frame": 14,
+       "target": 0
+      },
+      {
+       "ms": 780,
+       "frame": 16,
+       "target": 1
+      },
+      {
+       "ms": 780,
+       "frame": 16,
+       "target": 2
+      }
+     ],
+     "screen_shake_ms": null
+    },
+    "broken_player": {
+     "row": 2,
+     "frames": 18,
+     "shooter_anchor": [
+      46,
+      45
+     ],
+     "targets": [
+      [
+       140,
+       30
+      ],
+      [
+       165,
+       58
+      ],
+      [
+       186,
+       30
+      ]
+     ],
+     "damage_events": [
+      {
+       "ms": 260,
+       "frame": 5,
+       "target": 0
+      },
+      {
+       "ms": 440,
+       "frame": 9,
+       "target": 1
+      },
+      {
+       "ms": 620,
+       "frame": 12,
+       "target": 2
+      }
+     ],
+     "screen_shake_ms": null
+    },
+    "broken_enemy": {
+     "row": 3,
+     "frames": 18,
+     "shooter_anchor": [
+      154,
+      45
+     ],
+     "targets": [
+      [
+       60,
+       30
+      ],
+      [
+       35,
+       58
+      ],
+      [
+       14,
+       30
+      ]
+     ],
+     "damage_events": [
+      {
+       "ms": 260,
+       "frame": 5,
+       "target": 0
+      },
+      {
+       "ms": 440,
+       "frame": 9,
+       "target": 1
+      },
+      {
+       "ms": 620,
+       "frame": 12,
+       "target": 2
+      }
+     ],
+     "screen_shake_ms": null
+    },
+    "halo_large_player": {
+     "row": 4,
+     "frames": 38,
+     "shooter_anchor": [
+      46,
+      45
+     ],
+     "targets": [
+      [
+       160,
+       28
+      ],
+      [
+       180,
+       46
+      ],
+      [
+       140,
+       46
+      ],
+      [
+       160,
+       64
+      ]
+     ],
+     "damage_events": [
+      {
+       "ms": 1150,
+       "frame": 23,
+       "target": 1
+      },
+      {
+       "ms": 1190,
+       "frame": 24,
+       "target": 0
+      },
+      {
+       "ms": 1230,
+       "frame": 25,
+       "target": 2
+      },
+      {
+       "ms": 1270,
+       "frame": 25,
+       "target": 3
+      }
+     ],
+     "screen_shake_ms": [
+      1150,
+      1300
+     ]
+    },
+    "halo_large_enemy": {
+     "row": 5,
+     "frames": 38,
+     "shooter_anchor": [
+      154,
+      45
+     ],
+     "targets": [
+      [
+       40,
+       28
+      ],
+      [
+       20,
+       46
+      ],
+      [
+       60,
+       46
+      ],
+      [
+       40,
+       64
+      ]
+     ],
+     "damage_events": [
+      {
+       "ms": 1150,
+       "frame": 23,
+       "target": 1
+      },
+      {
+       "ms": 1190,
+       "frame": 24,
+       "target": 0
+      },
+      {
+       "ms": 1230,
+       "frame": 25,
+       "target": 2
+      },
+      {
+       "ms": 1270,
+       "frame": 25,
+       "target": 3
+      }
+     ],
+     "screen_shake_ms": [
+      1150,
+      1300
+     ]
+    }
+   },
+   "ships_cell": [
+    48,
+    32
+   ],
+   "ships_frames": 2,
+   "breakup_cell": [
+    128,
+    80
+   ],
+   "breakup_frames": 13,
+   "attacks_cell": [
+    200,
+    90
+   ]
+  }
+ }
+}

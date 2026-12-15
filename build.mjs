@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, readdirSync, mkdirSync } from "node:fs";
+import { copyFileSync, readFileSync, writeFileSync, readdirSync, mkdirSync } from "node:fs";
 import { extname } from "node:path";
 import { createHash } from "node:crypto";
 
@@ -29,6 +29,8 @@ for (const file of readdirSync("static", {
     [".woff2", ".webp", ".png"].includes(extension),
   ];
 }
+const spriteScript = assets["/games/js/sprites.js"];
+spriteScript[1] = "const fleetArt = " + assets["/games/assets/sprites/spritesheets.json"][1] + ";\n" + spriteScript[1];
 // Publish the stylesheet with the HTML so a cached sheet cannot leave the
 // page using a layout from another release. Use absolute font paths in HTML.
 const stylesheet = assets["/static/style.css"][1];
@@ -96,10 +98,22 @@ const simulation = `function simulate(plan,initialSeed,equipped={p:[],e:[]},opti
   return outcome;
 }`;
 const worker =
-  config + "\n" + simulation + "\n" + readFileSync("game/index.mjs", "utf8");
-const auth = readFileSync("game/auth.mjs", "utf8");
-mkdirSync("dist", { recursive: true });
-writeFileSync(
-  "dist/game.mjs",
-  `const ASSETS = ${JSON.stringify(assets)};\nconst PAGES = ${JSON.stringify(pages)};\n${auth}\n${worker}`,
-);
+  config + "\n" + simulation + "\n" + readFileSync("worker/index.mjs", "utf8");
+const auth = readFileSync("worker/auth.mjs", "utf8");
+const manifest = JSON.parse(readFileSync('.openai/hosting.json', 'utf8'));
+mkdirSync('dist/server', {recursive: true});
+mkdirSync('dist/.openai', {recursive: true});
+mkdirSync('dist/server/drizzle', {recursive: true});
+mkdirSync('dist/drizzle', {recursive: true});
+for (const migration of readdirSync('drizzle').filter(file => file.endsWith('.sql'))) {
+  copyFileSync('drizzle/' + migration, 'dist/server/drizzle/' + migration);
+  copyFileSync('drizzle/' + migration, 'dist/drizzle/' + migration);
+}
+copyFileSync('.openai/hosting.json', 'dist/.openai/hosting.json');
+writeFileSync('dist/server/wrangler.json', JSON.stringify({
+  name: manifest.project_id,
+  main: 'index.js',
+  compatibility_date: '2026-01-01',
+  d1_databases: [{binding: 'DB', database_name: 'DB', database_id: 'DB', migrations_dir: 'drizzle'}],
+}));
+writeFileSync('dist/server/index.js', `const ASSETS = ${JSON.stringify(assets)};\nconst PAGES = ${JSON.stringify(pages)};\n${auth}\n${worker}`);

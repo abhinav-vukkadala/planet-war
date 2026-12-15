@@ -307,13 +307,28 @@
       ctx.fillRect((i * 73 + 19) % 320, (i * i * 17 + 11) % 144, 1, 1);
     }
     const sprite = (position, ci, family, side, scale) => {
-      const image = shipSprite(side, ci, family, Math.floor(time * 5) % 2);
+      const image = shipSprite(side, ci, family, Math.floor(time * (family === "original" ? 5 : 2)) % 2);
       ctx.save();
       ctx.translate(Math.round(position[0]), Math.round(position[1]));
       ctx.scale(side === "e" ? -scale : scale, scale);
       ctx.drawImage(image, -image.width / 2, -image.height / 2);
       ctx.restore();
     };
+    const attack = fleetAttack(card.family,card.ci,"p");
+    if (attack) {
+      const scale = 1.6;
+      const position = point => point.map(n=>n*scale);
+      sprite(position(attack.shooter_anchor),card.ci,card.family,"p",scale);
+      attack.targets.forEach(target=>sprite(position(target),0,"original","e",1));
+      const frame = Math.floor((t-0.5)*1000/fleetArt.frame_ms_attacks);
+      if (frame >= 0 && frame < attack.frames) {
+        ctx.save();
+        ctx.scale(scale,scale);
+        drawFleetAttack(ctx,card.family,attack,frame);
+        ctx.restore();
+      }
+      return;
+    }
     sprite(origin, card.ci, card.family, "p", 1.65);
     targets.forEach((target) => sprite(target, 0, "original", "e", 1.45));
 
