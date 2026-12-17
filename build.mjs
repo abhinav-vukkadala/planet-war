@@ -34,14 +34,13 @@ spriteScript[1] = "const fleetArt = " + assets["/games/assets/sprites/spriteshee
 // Publish the stylesheet with the HTML so a cached sheet cannot leave the
 // page using a layout from another release. Use absolute font paths in HTML.
 const stylesheet = assets["/static/style.css"][1];
-const operationsStyle = assets["/static/operations.css"][1];
 const scripts = new Map();
 function renderPage(name) {
   return readFileSync("pages/" + name + ".html", "utf8")
     .replace(
       /<link\s+rel="stylesheet"\s+href="\/static\/style\.css"\s*\/?>/,
       () => `<style>
-${stylesheet}${name === "game" || name === "lobby" ? "\n" + operationsStyle : ""}
+${stylesheet}
 </style>`,
     )
     .replace(/src="(\/static\/[a-z-]+\.js)(?:\?[^"]*)?"/g, (_, path) => {
